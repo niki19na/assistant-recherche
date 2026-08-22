@@ -34,4 +34,4 @@ any contradictions or nuances found between sources.
 ## About
 
 Built by Keys ([@niki19na](https://github.com/niki19na)), a Computer Science 
-student (BAC 3, Institut des Technologies Numériques, Université du Burundi).
+student (BACHELOR, Institut des Technologies Numériques, Université du Burundi).
