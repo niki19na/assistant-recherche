@@ -13,7 +13,7 @@ client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 st.title("🔍 Assistant de recherche")
 st.info("Upload plusieurs sources, je synthétise les infos sur ton sujet de recherche.")
 
-def decouper_en_chunks(texte, taille=500):
+def decouper_en_chunks(texte, taille=300):
     mots = texte.split()
     return [" ".join(mots[i:i+taille]) for i in range(0, len(mots), taille)]
 
@@ -39,11 +39,11 @@ if fichiers:
     if st.button("Synthétiser") and sujet.strip():
         sujet_vector = st.session_state.vectorizer.transform([sujet])
         similarites = cosine_similarity(sujet_vector, st.session_state.chunk_vectors)[0]
-        top_5_index = np.argsort(similarites)[-5:][::-1]
+        top_3_index = np.argsort(similarites)[-3:][::-1]
 
         contexte = "\n\n".join(
             f"[Source: {st.session_state.chunks[i]['source']}]\n{st.session_state.chunks[i]['texte']}"
-            for i in top_5_index
+            for i in top_3_index
         )
 
         prompt = f"""En te basant uniquement sur ces extraits de sources, fais une synthèse 
